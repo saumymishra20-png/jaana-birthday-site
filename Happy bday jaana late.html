@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday, My Jaana 💗</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Great+Vibes&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg1: #140021;
+      --bg2: #2b0635;
+      --accent: #ff7eb3;
+      --accent-soft: rgba(255, 126, 179, 0.15);
+      --accent-strong: #ff2e93;
+      --text-main: #ffe8f6;
+      --text-soft: #fbc6e8;
+      --card-bg: rgba(18, 3, 28, 0.85);
+      --glass: rgba(255, 255, 255, 0.04);
+      --shadow-soft: 0 24px 60px rgba(0, 0, 0, 0.55);
+      --radius-xl: 26px;
+      --transition-fast: 0.25s ease;
+      --transition-med: 0.5s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text-main);
+      background: radial-gradient(circle at top, #ff7eb3 0, #2b0635 25%, #090012 60%, #020007 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .floating-heart {
+      position: fixed;
+      font-size: 16px;
+      pointer-events: none;
+      animation: floatUp 3s linear forwards;
+      opacity: 0.9;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.9;
+      }
+      80% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-160px) scale(0.3);
+        opacity: 0;
+      }
+    }
+
+    .glow-orb {
+      position: fixed;
+      border-radius: 999px;
+      filter: blur(80px);
+      opacity: 0.35;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .glow-orb.pink {
+      width: 420px;
+      height: 420px;
+      background: #ff7eb3;
+      top: 10%;
+      left: -5%;
+    }
+    .glow-orb.purple {
+      width: 360px;
+      height: 360px;
+      background: #b388ff;
+      bottom: -8%;
+      right: -10%;
+    }
+    .glow-orb.blue {
+      width: 300px;
+      height: 300px;
+      background: #5cf0ff;
+      top: 40%;
+      right: 10%;
+    }
+
+    #app {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 960px;
+      padding: 20px;
+    }
+
+    .shell {
+      padding: 22px;
+      border-radius: 32px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(26px);
+    }
+
+    .stage {
+      display: none;
+      transition: opacity var(--transition-med), transform var(--transition-med);
+      opacity: 0;
+      transform: translateY(18px) scale(0.98);
+    }
+
+    .stage.active {
+      display: grid;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .stage-inner {
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, rgba(255, 126, 179, 0.18), rgba(27, 1, 41, 0.96));
+      box-shadow: var(--shadow-soft);
+      padding: 22px 18px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: grid;
+      gap: 18px;
+    }
+
+    @media (min-width: 720px) {
+      .stage-inner {
+        padding: 32px 28px 26px;
+        grid-template-columns: 1.1fr 1.1fr;
+        align-items: center;
+      }
+    }
+
+    .stage-left, .stage-right {
+      position: relative;
+    }
+
+    .stage-title {
+      font-family: "Great Vibes", cursive;
+      font-size: 2.4rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+      color: #ffe2ff;
+    }
+
+    .stage-subtitle {
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--text-soft);
+      opacity: 0.85;
+      margin-bottom: 8px;
+    }
+
+    .stage-body {
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: #ffe7f3;
+      max-height: 320px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .stage-body::-webkit-scrollbar {
+      width: 4px;
+    }
+    .stage-body::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 10px;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(0, 0, 0, 0.2);
+      color: #ffd7f2;
+      opacity: 0.9;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      border: none;
+      cursor: pointer;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast), opacity var(--transition-fast);
+      outline: none;
+      background: transparent;
+    }
+
+    .primary-btn {
+      background: radial-gradient(circle at top left, #ffd6f0, #ff2e93);
+      color: #2b021b;
+      box-shadow: 0 10px 30px rgba(255, 65, 155, 0.6);
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-1px) scale(1.01);
+      box-shadow: 0 16px 40px rgba(255, 65, 155, 0.75);
+    }
+
+    .primary-btn:active {
+      transform: translateY(1px) scale(0.99);
+      box-shadow: 0 6px 18px rgba(255, 65, 155, 0.5);
+    }
+
+    .secondary-btn {
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #ffe4ff;
+      background: rgba(0, 0, 0, 0.15);
+    }
+
+    .secondary-btn:hover {
+      background: rgba(255, 255, 255, 0.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-row-small {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .chip {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffe7fb;
+    }
+
+    .highlight {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .emoji-pulse {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      animation: heartbeat 1.4s infinite;
+      transform-origin: center;
+    }
+
+    @keyframes heartbeat {
+      0% { transform: scale(1); }
+      25% { transform: scale(1.12); }
+      40% { transform: scale(0.98); }
+      60% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .music-card {
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(0, 0, 0, 0.7), rgba(255, 126, 179, 0.18));
+      padding: 14px 14px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 10px;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .music-cover {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: conic-gradient(from 160deg, #ff7eb3, #ffb347, #b388ff, #ff7eb3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .music-cover-inner {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 3px solid rgba(255, 255, 255, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(10, 0, 18, 0.9);
+      font-size: 0.7rem;
+      text-align: center;
+      padding: 4px;
+    }
+
+    .music-meta {
+      display: grid;
+      gap: 3px;
+    }
+
+    .music-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .music-artist {
+      font-size: 0.76rem;
+      opacity: 0.85;
+      color: var(--text-soft);
+    }
+
+    .music-wave {
+      display: flex;
+      gap: 3px;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+    }
+
+    .bar {
+      width: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.32);
+      animation: barAnim 1.2s ease-in-out infinite;
+      transform-origin: bottom;
+    }
+
+    .bar:nth-child(2) {
+      animation-delay: 0.15s;
+    }
+    .bar:nth-child(3) {
+      animation-delay: 0.3s;
+    }
+    .bar:nth-child(4) {
+      animation-delay: 0.45s;
+    }
+    .bar:nth-child(5) {
+      animation-delay: 0.6s;
+    }
+
+    .music-card.paused .bar {
+      animation-play-state: paused;
+      opacity: 0.25;
+    }
+
+    @keyframes barAnim {
+      0%, 100% { height: 6px; }
+      25% { height: 20px; }
+      50% { height: 12px; }
+      75% { height: 24px; }
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffe9fb;
+      transition: background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-1px) scale(1.02);
+    }
+
+    .icon-btn:active {
+      transform: translateY(1px) scale(0.97);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .kiss-btn {
+      width: 130px;
+      height: 130px;
+      border-radius: 999px;
+      border: 3px solid rgba(255, 255, 255, 0.7);
+      background: radial-gradient(circle at top, #ff9ec8, #ff2e93);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      cursor: pointer;
+      box-shadow: 0 20px 55px rgba(255, 50, 150, 0.6);
+      margin: 10px auto 8px;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .kiss-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 26px 70px rgba(255, 50, 150, 0.75);
+    }
+
+    .kiss-btn:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 10px 28px rgba(255, 50, 150, 0.6);
+    }
+
+    .kiss-progress {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+
+    .kiss-hearts-row {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .kiss-heart {
+      font-size: 1rem;
+      opacity: 0.25;
+      transition: opacity var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .kiss-heart.filled {
+      opacity: 1;
+      transform: scale(1.12);
+    }
+
+    .locked-note,
+    .unlocked-note {
+      font-size: 0.88rem;
+      text-align: center;
+      margin-top: 6px;
+      color: rgba(255, 231, 248, 0.9);
+    }
+
+    .unlocked-block {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 18px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .unlocked-block.hidden {
+      display: none;
+    }
+
+    .photo-frame {
+      border-radius: 24px;
+      padding: 10px;
+      background: linear-gradient(135deg, #ffe5f6, #ffc6e9);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+      transform: rotate(-2deg);
+      position: relative;
+    }
+
+    .photo-frame::after {
+      content: "my favourite smile";
+      position: absolute;
+      bottom: 10px;
+      right: 16px;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(0, 0, 0, 0.55);
+    }
+
+    .photo-inner {
+      background: #fff;
+      padding: 8px;
+      border-radius: 18px;
+    }
+
+    .photo-inner img {
+      width: 100%;
+      display: block;
+      border-radius: 14px;
+      object-fit: cover;
+      max-height: 360px;
+    }
+
+    .tape {
+      position: absolute;
+      width: 70px;
+      height: 22px;
+      background: rgba(255, 255, 255, 0.8);
+      top: -8px;
+      left: 28%;
+      transform: rotate(-8deg);
+      opacity: 0.9;
+    }
+
+    .love-caption {
+      font-size: 0.96rem;
+      margin-top: 12px;
+      line-height: 1.7;
+    }
+
+    .card {
+      border-radius: 24px;
+      background: linear-gradient(130deg, rgba(0, 0, 0, 0.85), rgba(255, 126, 179, 0.18));
+      padding: 14px 14px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+      font-size: 0.9rem;
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .card-sub {
+      font-size: 0.86rem;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+
+    .mission-text {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      min-height: 40px;
+    }
+
+    .tiny {
+      font-size: 0.78rem;
+      opacity: 0.8;
+      margin-top: 6px;
+    }
+
+    .halo-orbit {
+      width: 220px;
+      height: 220px;
+      border-radius: 999px;
+      border: 2px dashed rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      animation: slow-spin 16s linear infinite;
+    }
+
+    @keyframes slow-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .halo-core {
+      width: 150px;
+      height: 150px;
+      border-radius: 999px;
+      background: radial-gradient(circle at top, #ffe5f7, #ff2e93);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 12px;
+      color: #300016;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.7);
+    }
+
+    .halo-core span:nth-child(1) {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      opacity: 0.8;
+    }
+
+    .halo-core span:nth-child(2) {
+      font-family: "Great Vibes", cursive;
+      font-size: 1.8rem;
+      line-height: 1.2;
+    }
+
+    .halo-core span:nth-child(3) {
+      font-size: 0.78rem;
+      opacity: 0.8;
+    }
+
+    .halo-heart {
+      position: absolute;
+      font-size: 1.2rem;
+      top: -14px;
+      right: 10px;
+    }
+
+    .mini-stage-indicator {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      font-size: 0.8rem;
+      color: rgba(255, 224, 248, 0.85);
+      background: rgba(0, 0, 0, 0.45);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(14px);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .dot.active {
+      background: var(--accent-strong);
+      box-shadow: 0 0 8px rgba(255, 46, 147, 0.8);
+    }
+
+    /* Global love meter widget */
+    .love-meter-widget {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 4;
+      max-width: 260px;
+      padding: 10px 12px;
+      border-radius: 18px;
+      background: rgba(5, 0, 15, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(16px);
+      font-size: 0.8rem;
+    }
+
+    .lm-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      color: var(--text-soft);
+    }
+
+    .lm-level {
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+    }
+
+    .lm-message {
+      font-size: 0.78rem;
+      opacity: 0.9;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+
+    .lm-translation {
+      font-size: 0.78rem;
+      padding-top: 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffe7fb;
+    }
+
+    @media (max-width: 599px) {
+      .love-meter-widget {
+        left: 50%;
+        right: auto;
+        top: 8px;
+        transform: translateX(-50%);
+        width: calc(100% - 24px);
+        max-width: 360px;
+      }
+    }
+
+    @media (max-width: 719px) {
+      #stage-1 .stage-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background glows -->
+  <div class="glow-orb pink"></div>
+  <div class="glow-orb purple"></div>
+  <div class="glow-orb blue"></div>
+
+  <!-- Music -->
+  <audio
+    id="bg-music"
+    src="Paresh Pahuja's - Dooron Dooron - Unplugged.mp3"
+    preload="auto"
+  ></audio>
+
+  <!-- Global Love Meter Widget -->
+  <div class="love-meter-widget">
+    <div class="lm-title">Love meter 💘</div>
+    <div class="lm-level" id="lm-level">Love meter level: 0</div>
+    <div class="lm-message" id="lm-message">
+      Calculating Saumy's love for you...
+    </div>
+    <div class="lm-translation" id="lm-translation">
+      "I love you" in Hindi: Main tumse pyaar karta hoon
+    </div>
+  </div>
+
+  <div id="app">
+    <div class="shell">
+
+      <!-- STAGE 1 -->
+      <section class="stage active" id="stage-1" data-index="1">
+        <div class="stage-inner">
+          <div class="stage-left">
+            <div class="stage-subtitle">for my jaan-e-man</div>
+            <h1 class="stage-title">Hi, my Jaana 💗</h1>
+
+            <div class="badge-row">
+              <div class="badge">late gift</div>
+              <div class="badge">16 august · janmashtami</div>
+              <div class="badge">written by god ji</div>
+            </div>
+
+            <div class="stage-body">
+              <p>
+                Sorry <span class="highlight">jaana</span>, I was not able to give this to you on your birthday,
+                cuz you know at that time we were approaching that
+                <span class="highlight">hate - love</span> phase 😋
+              </p>
+
+              <p style="margin-top: 10px;">
+                Now when I think about it, I only wrote a paragraph for you and a story mention,
+                that too on your profile picture.  
+                Not this time. Right now, while you are attempting your
+                <span class="highlight">question paper 📄</span>,  
+                I am building this whole little universe only for you.
+              </p>
+
+              <p style="margin-top: 10px;">
+                Take this as both
+                <span class="highlight">post-bday celebration for your 19th bday</span>
+                and
+                <span class="highlight">pre-bday gift for your upcoming 20th bday</span> 😚🤭
+              </p>
+
+              <p style="margin-top: 10px;">
+                Let us thank <span class="highlight">God ji</span> that He wrote us for each other.  
+                Ik I have said this a number of times, but I love this fact that we really were
+                <span class="highlight">written by God ji</span> ≧﹏≦, hehe 😚😚
+              </p>
+            </div>
+
+            <div class="chip-row">
+              <div class="chip">jaanu</div>
+              <div class="chip">jaana</div>
+              <div class="chip">mine</div>
+              <div class="chip">sweetu</div>
+              <div class="chip">cutu baby</div>
+              <div class="chip">pati dev</div>
+            </div>
+
+            <div class="btn-row">
+              <button class="primary-btn" data-next="stage-2">
+                <span>Next · Letter stage</span>
+                <span class="emoji-pulse">💌</span>
+              </button>
+              <button class="secondary-btn" onclick="spawnHeartBurst(event)">
+                Sprinkle hearts 💕
+              </button>
+            </div>
+          </div>
+
+          <div class="stage-right">
+            <div class="halo-orbit">
+              <div class="halo-core">
+                <span>happy birthday</span>
+                <span>My Jaana</span>
+                <span>16·08 · janmashtami</span>
+              </div>
+              <div class="halo-heart emoji-pulse">💘</div>
+            </div>
+
+            <div class="music-card paused" id="music-card" style="margin-top: 16px;">
+              <div class="music-cover">
+                <div class="music-cover-inner">
+                  <span style="font-size: 0.65rem;">for</span><br />
+                  <span style="font-size: 0.8rem; font-weight: 600;">Jaana</span>
+                </div>
+              </div>
+              <div class="music-meta">
+                <div class="music-title">Dooron Dooron (Unplugged)</div>
+                <div class="music-artist">for my love, Ishu</div>
+                <div class="music-wave">
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                </div>
+              </div>
+              <button class="icon-btn" id="music-toggle" aria-label="Play or pause">
+                ▶
+              </button>
+            </div>
+            <p style="font-size: 0.82rem; margin-top: 8px; color: var(--text-soft);">
+              If it does not auto play, tap the button once and let the vibe start 🩷
+            </p>
+
+            <!-- Stage 1 fun activities -->
+            <div class="card" style="margin-top: 14px;">
+              <div class="card-title">Little fun corner 🎮</div>
+              <div class="card-sub">
+                Tap anything below when you feel a little extra loved or extra dramatic.
+              </div>
+
+              <div class="btn-row-small">
+                <button class="secondary-btn" id="nickname-btn">
+                  Random nickname 💖
+                </button>
+                <button class="secondary-btn" id="reason-btn">
+                  Reason I love you 💭
+                </button>
+                <button class="secondary-btn" id="hug-btn">
+                  Send virtual hug 🫂
+                </button>
+              </div>
+
+              <div class="mission-text" id="nickname-text">
+                Tap “Random nickname” and let me call you something new and cute.
+              </div>
+              <div class="mission-text" id="reason-text" style="margin-top: 6px;">
+                Tap “Reason I love you” and read it slowly.
+              </div>
+              <div class="tiny" id="hug-count">
+                Virtual hugs sent: 0
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 2 -->
+      <section class="stage" id="stage-2" data-index="2">
+        <div class="stage-inner">
+          <div class="stage-left">
+            <div class="stage-subtitle">letter from me to you</div>
+            <h1 class="stage-title">Only for my love 💌</h1>
+
+            <div class="stage-body">
+              <p>
+                Sorry jaana, I was not able to give it to you then,
+                cuz you know at that time we were approaching
+                <span class="highlight">hate - love</span> 😋
+              </p>
+
+              <p style="margin-top: 10px;">
+                And now that I think about it, I only wrote a paragraph for you and a story mention,
+                that too on your profile picture. But not now.  
+                I am making this whole site while you are attempting your
+                <span class="highlight">question paper 📄</span>.
+              </p>
+
+              <p style="margin-top: 10px;">
+                Happy birthday jaana 🥳🫂💗  
+                You can take it for both
+                <span class="highlight">post bday celebration for your 19th bday</span>
+                and
+                <span class="highlight">pre bday gift for your upcoming 20th bday</span> 😚🤭
+              </p>
+
+              <p style="margin-top: 10px;">
+                Lets thank you <span class="highlight">God ji</span> that He wrote us for each other.  
+                Ik I have said this a number of times but I love this fact
+                that we really were <span class="highlight">written by God ji</span> ≧﹏≦, hehe 😚😚
+              </p>
+
+              <p style="margin-top: 10px;">
+                I promise you that you will not go through any type of
+                <span class="highlight">dukh vaala phase</span> anymore.  
+                I love to see you smiling and giggling and seeing the spark in your eyes 🥹,
+                cuz Ik that laugh is of both the
+                <span class="highlight">adult Ishu</span> and my
+                <span class="highlight">cutu baby Ishu</span> 😚
+              </p>
+
+              <p style="margin-top: 10px;">
+                I love youuu sooo soo
+                <span class="highlight">sooooooooo muchhhhhhhhh jaaaannnnaaaaaaaaa</span>;  
+                happy bday once againnnnn, hehehe 🤭🤭
+              </p>
+
+              <p style="margin-top: 10px;">
+                Read this stage again whenever you miss me a little too much, okay?  
+                This is your personal letter stage,
+                written only for <span class="highlight">my love</span>. 💗
+              </p>
+            </div>
+
+            <div class="btn-row">
+              <button class="primary-btn" data-next="stage-3">
+                Next · Secret pyaar zone 😚
+              </button>
+              <button class="secondary-btn" onclick="spawnHeartBurst(event)">
+                Send a soft hug 🫂
+              </button>
+            </div>
+
+            <!-- Stage 2 fun activities -->
+            <div class="card" style="margin-top: 14px;">
+              <div class="card-title">Answer me honestly ✨</div>
+              <div class="card-sub">
+                Whenever you feel like overthinking, tap one of these and answer in your head or text.
+              </div>
+
+              <div class="btn-row-small">
+                <button class="secondary-btn" id="memory-btn">
+                  Memory prompt 🧠
+                </button>
+                <button class="secondary-btn" id="future-btn">
+                  Future dream 🌙
+                </button>
+                <button class="secondary-btn" id="question-btn">
+                  Soft question 💗
+                </button>
+              </div>
+
+              <div class="mission-text" id="memory-text">
+                Tap “Memory prompt” and think of a moment of us that still makes you smile.
+              </div>
+              <div class="mission-text" id="future-text" style="margin-top: 6px;">
+                Tap “Future dream” when you want to imagine something gentle and warm with me.
+              </div>
+              <div class="mission-text" id="question-text" style="margin-top: 6px;">
+                Tap “Soft question” when you want to feel closer to me without even talking.
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-right">
+            <div class="photo-frame">
+              <div class="tape"></div>
+              <div class="photo-inner">
+                <img
+                  src="WhatsApp Image 2025-12-04 at 11.40.51 AM.jpeg"
+                  alt="Jaana, my favourite smile"
+                />
+              </div>
+            </div>
+            <p class="love-caption">
+              I love this <span class="highlight">spark in your eyes</span> when you are happy,
+              and it makes me happy, jaana.  
+              I promise to make it even more sparkling 😚😚  
+              I love youu 💗
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 3 -->
+      <section class="stage" id="stage-3" data-index="3">
+        <div class="stage-inner">
+          <div class="stage-left">
+            <div class="stage-subtitle">secret pyaar level</div>
+            <h1 class="stage-title">Kiss to unlock 😚</h1>
+
+            <div class="stage-body">
+              <p>
+                This last stage is only for my
+                <span class="highlight">most special person</span>.
+              </p>
+
+              <p style="margin-top: 10px;">
+                To unlock the full pyaar zone, you have to give me
+                a few kisses on this cute little button.
+                Every tap is one kiss from you to me.
+              </p>
+
+              <p style="margin-top: 10px;">
+                When you finish all the kisses,  
+                you will unlock your
+                <span class="highlight">love missions</span>,
+                your <span class="highlight">reward wheel</span>,  
+                and a <span class="highlight">bonus Radha-Krishn stage</span> only for us.
+              </p>
+            </div>
+
+            <div class="kiss-progress" id="kiss-progress">
+              0 / 7 kisses collected
+            </div>
+            <div class="kiss-hearts-row" id="kiss-hearts-row"></div>
+
+            <div class="kiss-btn" id="kiss-btn">
+              😚
+            </div>
+
+            <div class="locked-note" id="locked-note">
+              Tap to kiss, my <span class="highlight">baby</span>.  
+              Every kiss unlocks one more layer of my love.
+            </div>
+
+            <div class="unlocked-block hidden" id="unlocked-block">
+              <div class="unlocked-note">
+                Unlocked 💘  
+                You just proved again how much you love me,  
+                and I am keeping every one of those kisses safe.
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-right">
+            <div class="card">
+              <div class="card-title">Your mission, my love 💗</div>
+              <div class="card-sub">
+                If you accept it, I owe you one extra cuddle.
+              </div>
+
+              <div class="mission-text" id="mission-text">
+                Finish all the kisses on the left,  
+                then tap the button below to get your mission,
+                <span class="highlight">my love</span>. 💌
+              </div>
+
+              <div class="btn-row-small" style="margin-top: 8px;">
+                <button class="primary-btn" id="mission-btn" disabled>
+                  Love mission locked 🔐
+                </button>
+              </div>
+
+              <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.18); margin: 10px 0;" />
+
+              <div class="card-title" style="font-size: 0.98rem; margin-bottom: 4px;">
+                Reward wheel 🎁
+              </div>
+              <div class="card-sub" style="margin-bottom: 6px;">
+                Every spin unlocks one pending pyaar from me  
+                that I must give you properly when we meet.
+              </div>
+
+              <div class="mission-text" id="reward-text">
+                Complete the kisses first,  
+                then spin the wheel and see what you won,
+                <span class="highlight">jaanu</span>.
+              </div>
+
+              <div class="btn-row-small" style="margin-top: 8px;">
+                <button class="secondary-btn" id="reward-btn" disabled>
+                  Reward wheel locked 🔐
+                </button>
+              </div>
+
+              <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.18); margin: 10px 0;" />
+
+              <div class="card-title" style="font-size: 0.96rem; margin-bottom: 4px;">
+                Bonus stage 🌸
+              </div>
+              <div class="card-sub" style="margin-bottom: 4px;">
+                When you unlock this, we officially enter
+                <span class="highlight">Radha-Krishn</span> level pyaar.
+              </div>
+
+              <div class="mission-text">
+                Collect all kisses to open it.  
+                Only people written together by God ji reach this stage.
+              </div>
+
+              <div class="btn-row-small" style="margin-top: 8px;">
+                <button class="secondary-btn" id="bonus-btn" disabled>
+                  Bonus stage locked 🔐
+                </button>
+              </div>
+
+              <div class="tiny">
+                P.S. Saving this page means saving a little universe  
+                where you are always loved, always chosen, always mine. 🤍
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 4: BONUS RADHA-KRISHN STAGE -->
+      <section class="stage" id="stage-4" data-index="4">
+        <div class="stage-inner">
+          <div class="stage-left">
+            <div class="stage-subtitle">radha krishn mode</div>
+            <h1 class="stage-title">You made it here 💫</h1>
+
+            <div class="stage-body">
+              <p>
+                If you are reading this, it means you kissed through the locks,
+                crossed all the stages, and still chose
+                <span class="highlight">us</span>.
+              </p>
+
+              <p style="margin-top: 10px;">
+                At this point, even the love meter gave up and wrote:
+                <span class="highlight">∞</span>.  
+                Saumy's love for you cannot be measured, jaanu.
+                Machines failed, AI failed,
+                numbers failed,
+                but <span class="highlight">you two did not</span>.
+              </p>
+
+              <p style="margin-top: 10px;">
+                You both have officially crossed the normal human level of loving,
+                so from my side, I am giving you both the title:
+                <span class="highlight">“Radha Krishn”</span>. 💗
+              </p>
+
+              <p style="margin-top: 10px;">
+                Humesha khush rho,  
+                fight bhi karo, sulh bhi karo,  
+                par haath kabhi chhodna nahi.
+              </p>
+
+              <p style="margin-top: 10px;">
+                Whenever life feels heavy,
+                come back to this page,
+                replay the song,
+                read the letter,
+                and remember:
+                <span class="highlight">God ji literally wrote you two together</span>.
+              </p>
+            </div>
+
+            <div class="btn-row">
+              <button class="primary-btn" data-next="stage-1">
+                Start over from Stage 1 🔁
+              </button>
+              <button class="secondary-btn" onclick="spawnHeartBurst(event)">
+                Seal it with more hearts 💕
+              </button>
+            </div>
+          </div>
+
+          <div class="stage-right">
+            <div class="card">
+              <div class="card-title">Blessing generator ✨</div>
+              <div class="card-sub">
+                Tap below whenever you want a tiny Radha-Krishn style blessing for us.
+              </div>
+
+              <div class="btn-row-small">
+                <button class="secondary-btn" id="blessing-btn">
+                  Generate blessing 🌸
+                </button>
+                <button class="secondary-btn" id="promise-btn">
+                  Promise of the day 🤍
+                </button>
+              </div>
+
+              <div class="mission-text" id="blessing-text">
+                Tap “Generate blessing” and imagine it coming true quietly in the background.
+              </div>
+              <div class="mission-text" id="promise-text" style="margin-top: 6px;">
+                Tap “Promise of the day” and let one gentle promise sit in your heart.
+              </div>
+
+              <div class="tiny">
+                This stage is your safe corner.  
+                Come here whenever you need to feel chosen again.  
+                Radha-Krishn title granted, officially. 🌸
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Stage indicator -->
+  <div class="mini-stage-indicator" id="stage-indicator">
+    <span style="font-size: 0.8rem;">Stage</span>
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+
+  <script>
+    const stages = Array.from(document.querySelectorAll(".stage"));
+    const stageIndicator = document.getElementById("stage-indicator");
+    const dots = Array.from(stageIndicator.querySelectorAll(".dot"));
+
+    function goToStage(id) {
+      stages.forEach(stage => stage.classList.remove("active"));
+      const target = document.getElementById(id);
+      if (target) {
+        target.classList.add("active");
+        updateStageIndicator(target.dataset.index);
+        spawnHeartBurst();
+      }
+    }
+
+    function updateStageIndicator(index) {
+      const idx = parseInt(index || "1", 10) - 1;
+      dots.forEach((dot, i) => {
+        if (i <= idx) {
+          dot.classList.add("active");
+        } else {
+          dot.classList.remove("active");
+        }
+      });
+    }
+
+    document.addEventListener("click", event => {
+      const next = event.target.closest("[data-next]");
+      if (next) {
+        const id = next.getAttribute("data-next");
+        goToStage(id);
+      }
+    });
+
+    // Music controls
+    const audio = document.getElementById("bg-music");
+    const musicToggle = document.getElementById("music-toggle");
+    const musicCard = document.getElementById("music-card");
+
+    if (musicToggle && audio) {
+      musicToggle.addEventListener("click", () => {
+        if (audio.paused) {
+          audio
+            .play()
+            .then(() => {
+              musicCard.classList.remove("paused");
+              musicToggle.textContent = "⏸";
+            })
+            .catch(() => {});
+        } else {
+          audio.pause();
+          musicCard.classList.add("paused");
+          musicToggle.textContent = "▶";
+        }
+      });
+    }
+
+    // Floating hearts
+    function spawnHeart(x, y) {
+      const heart = document.createElement("div");
+      heart.className = "floating-heart";
+      heart.textContent = "💗";
+      const size = Math.random() * 12 + 14;
+      heart.style.fontSize = size + "px";
+      heart.style.left = x + "px";
+      heart.style.top = y + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => {
+        heart.remove();
+      }, 3000);
+    }
+
+    function spawnHeartBurst(event) {
+      const baseX = event ? event.clientX : window.innerWidth / 2;
+      const baseY = event ? event.clientY : window.innerHeight / 2;
+      const count = 10;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count;
+        const radius = 40 + Math.random() * 40;
+        const x = baseX + Math.cos(angle) * radius;
+        const y = baseY + Math.sin(angle) * radius;
+        setTimeout(() => spawnHeart(x, y), i * 40);
+      }
+    }
+
+    document.body.addEventListener("click", event => {
+      if (event.target === document.body) {
+        const x = event.clientX;
+        const y = event.clientY;
+        spawnHeart(x, y);
+      }
+    });
+
+    // STAGE 1 FUN ACTIVITIES
+    const nicknames = [
+      "mera pati dev",
+      "meri jaanu",
+      "meri jaan-e-man",
+      "mera baby",
+      "mera cutu",
+      "mera sweetu",
+      "mera personal human diary",
+      "mera favourite headache",
+      "mera forever person",
+      "mera best decision"
+    ];
+
+    const reasons = [
+      "Because even when you are angry, I still feel safe with you.",
+      "Because your smile makes my whole mood shift instantly.",
+      "Because you listen to my madness and still choose me.",
+      "Because God ji literally wrote you with extra pyaar for me.",
+      "Because you are both my home and my adventure.",
+      "Because your overthinking still feels softer than this world.",
+      "Because your eyes talk to me even when you stay quiet.",
+      "Because I can imagine every version of my future and you are in all of them.",
+      "Because your laugh sounds like my favourite background music.",
+      "Because you make my normal days feel like special occasions."
+    ];
+
+    const nicknameBtn = document.getElementById("nickname-btn");
+    const reasonBtn = document.getElementById("reason-btn");
+    const hugBtn = document.getElementById("hug-btn");
+    const nicknameText = document.getElementById("nickname-text");
+    const reasonText = document.getElementById("reason-text");
+    const hugCountText = document.getElementById("hug-count");
+    let hugCount = 0;
+
+    if (nicknameBtn && nicknameText) {
+      nicknameBtn.addEventListener("click", () => {
+        const random = nicknames[Math.floor(Math.random() * nicknames.length)];
+        nicknameText.innerHTML = `Today I am calling you: <span class="highlight">${random}</span>.`;
+        spawnHeartBurst();
+      });
+    }
+
+    if (reasonBtn && reasonText) {
+      reasonBtn.addEventListener("click", () => {
+        const random = reasons[Math.floor(Math.random() * reasons.length)];
+        reasonText.innerHTML = random;
+        spawnHeartBurst();
+      });
+    }
+
+    if (hugBtn && hugCountText) {
+      hugBtn.addEventListener("click", event => {
+        hugCount += 1;
+        hugCountText.textContent = `Virtual hugs sent: ${hugCount}`;
+        spawnHeartBurst(event);
+      });
+    }
+
+    // STAGE 2 FUN ACTIVITIES
+    const memoryPrompts = [
+      "Think of one tiny moment with me that is not big at all, but still makes you smile.",
+      "Remember the first time you realised you were comfortable being fully yourself with me.",
+      "Think of one random chat of ours that you wish you had recorded forever.",
+      "Remember a time when you were upset and I made you laugh, even a little.",
+      "Think of one thing I said that you still replay in your mind sometimes."
+    ];
+
+    const futureDreams = [
+      "Imagine a day where we wake up slow, no alarms, just us and lazy cuddles.",
+      "Imagine us going on a random late night drive, windows down, soft music playing.",
+      "Imagine us celebrating your 25th birthday and laughing about how dramatic we were at 19.",
+      "Imagine us cooking something together, burning half of it, and still enjoying it.",
+      "Imagine us coming home tired and just quietly hugging for a full minute without talking."
+    ];
+
+    const softQuestions = [
+      "What is one thing you wish I understood about your heart without you saying it?",
+      "When do you feel the most loved by me?",
+      "What does ‘home’ feel like to you, and where do I fit in that picture?",
+      "What is one fear you have that you trust me with?",
+      "What is one dream you are shy to say out loud, but you know I would still support?"
+    ];
+
+    const memoryBtn = document.getElementById("memory-btn");
+    const futureBtn = document.getElementById("future-btn");
+    const questionBtn = document.getElementById("question-btn");
+    const memoryText = document.getElementById("memory-text");
+    const futureText = document.getElementById("future-text");
+    const questionText = document.getElementById("question-text");
+
+    if (memoryBtn && memoryText) {
+      memoryBtn.addEventListener("click", () => {
+        const random = memoryPrompts[Math.floor(Math.random() * memoryPrompts.length)];
+        memoryText.innerHTML = random;
+        spawnHeartBurst();
+      });
+    }
+
+    if (futureBtn && futureText) {
+      futureBtn.addEventListener("click", () => {
+        const random = futureDreams[Math.floor(Math.random() * futureDreams.length)];
+        futureText.innerHTML = random;
+        spawnHeartBurst();
+      });
+    }
+
+    if (questionBtn && questionText) {
+      questionBtn.addEventListener("click", () => {
+        const random = softQuestions[Math.floor(Math.random() * softQuestions.length)];
+        questionText.innerHTML = random;
+        spawnHeartBurst();
+      });
+    }
+
+    // Kiss unlock and stage 3 activities
+    const kissBtn = document.getElementById("kiss-btn");
+    const kissProgress = document.getElementById("kiss-progress");
+    const kissHeartsRow = document.getElementById("kiss-hearts-row");
+    const unlockedBlock = document.getElementById("unlocked-block");
+    const lockedNote = document.getElementById("locked-note");
+    const missionBtn = document.getElementById("mission-btn");
+    const rewardBtn = document.getElementById("reward-btn");
+    const bonusBtn = document.getElementById("bonus-btn");
+    const kissesNeeded = 7;
+    let kisses = 0;
+
+    function renderKissHearts() {
+      kissHeartsRow.innerHTML = "";
+      for (let i = 0; i < kissesNeeded; i++) {
+        const span = document.createElement("span");
+        span.className = "kiss-heart" + (i < kisses ? " filled" : "");
+        span.textContent = "💖";
+        kissHeartsRow.appendChild(span);
+      }
+    }
+
+    if (kissBtn) {
+      renderKissHearts();
+      kissBtn.addEventListener("click", event => {
+        if (kisses < kissesNeeded) {
+          kisses += 1;
+          kissProgress.textContent = kisses + " / " + kissesNeeded + " kisses collected";
+          renderKissHearts();
+          spawnHeartBurst(event);
+        }
+        if (kisses >= kissesNeeded) {
+          unlockedBlock.classList.remove("hidden");
+          lockedNote.textContent =
+            "All kisses collected. You just proved again how perfectly you are mine. 💘";
+          missionBtn.disabled = false;
+          missionBtn.textContent = "Generate love mission 💌";
+          rewardBtn.disabled = false;
+          rewardBtn.textContent = "Spin reward wheel 🔄";
+          bonusBtn.disabled = false;
+          bonusBtn.textContent = "Open bonus Radha-Krishn stage 🌸";
+        }
+      });
+    }
+
+    // Love mission generator
+    const missions = [
+      "Send me a selfie with your biggest, most chaotic smile and tell me, in one line, what made you smile today. 🤭",
+      "Text me one completely random memory of us that still makes your heart feel soft, and I will add it to our mental scrapbook. 💌",
+      "Record a 10-second voice note saying “I am yours” in the cutest tone you can manage and send it to me. I dare you. 😚",
+      "Before sleeping tonight, message me three things you are grateful for, and let one of them be “me.” I will sleep with that message open. ✨",
+      "Pick any song that reminds you of us, send it to me, and tell me which exact line makes you think of me. 🎧",
+      "Close your eyes for 10 seconds, imagine I am hugging you from behind, then text me how that hug felt in one line. 🫂",
+      "Write “Jaana is mine” somewhere secretly in your notes or diary, click a pic, and send it to me as proof. 💗",
+      "Send me one photo where you feel you look like pure ‘pati dev energy’ and let me hype you the whole day. 😏",
+      "Type a message saying everything you want to tell me right now, even if it is chaotic, and send it without overthinking. 🤍",
+      "Before you sleep today, whisper a goodnight to me, like I am right there, then send me “Goodnight, mine.” I will know you did it. 🌙"
+    ];
+
+    const missionText = document.getElementById("mission-text");
+
+    if (missionBtn && missionText) {
+      missionBtn.addEventListener("click", () => {
+        const random = missions[Math.floor(Math.random() * missions.length)];
+        missionText.innerHTML = random;
+        spawnHeartBurst();
+      });
+    }
+
+    // Reward wheel
+    const rewards = [
+      "1 tight hug pending from me. You have full rights to claim it properly. 🫂",
+      "1 forehead kiss pending, very soft, very slow, very yours. 💋",
+      "3 back hugs pending, out of nowhere, while you are not expecting it. 🤭",
+      "Unlimited hand-holding rights for the next whole day we are together. 🤝",
+      "1 long cuddle session pending, with you overthinking and me shushing you gently. 🤍",
+      "5 random kisses on cheeks and nose pending, whenever I find you too cute. 😚",
+      "1 long eye-contact moment plus silent smile plus you blushing. Compulsory. ✨",
+      "You get to choose the next date vibe and I have to make it happen. 🎡",
+      "1 entire day where the only rule is: ‘Jaana gets pampered, no arguments.’ 💗",
+      "1 “I am yours” whispered in your ear while hugging you tightly. 🌙"
+    ];
+
+    const rewardText = document.getElementById("reward-text");
+
+    if (rewardBtn && rewardText) {
+      rewardBtn.addEventListener("click", () => {
+        const random = rewards[Math.floor(Math.random() * rewards.length)];
+        rewardText.innerHTML = random;
+        spawnHeartBurst();
+      });
+    }
+
+    // Bonus stage button
+    if (bonusBtn) {
+      bonusBtn.addEventListener("click", () => {
+        goToStage("stage-4");
+      });
+    }
+
+    // BONUS STAGE: blessings & promises
+    const blessings = [
+      "May every exam, interview and big day feel a little lighter because you know you have each other.",
+      "May all your late-night overthinking end with a soft laugh and a “chhod na, we have each other.”",
+      "May every time you hold hands, some tiny old hurt quietly leave your hearts.",
+      "May your fights never be louder than your love, and your love never be smaller than your dreams.",
+      "May God ji always keep both of you on the same side of the battle, never against each other.",
+      "May every birthday from now on feel like a chapter in one long story, not separate lives."
+    ];
+
+    const promises = [
+      "I will keep choosing you, even on the days when you find it hard to choose yourself.",
+      "I will not let small misunderstandings erase the big truth: you are mine.",
+      "I will keep reminding you that you deserve soft things, even when you forget.",
+      "I will keep showing up for you, not just saying I will.",
+      "I will hold your hand tighter on the days the world feels heavier.",
+      "I will protect your smile like it is my favourite prayer."
+    ];
+
+    const blessingBtn = document.getElementById("blessing-btn");
+    const promiseBtn = document.getElementById("promise-btn");
+    const blessingText = document.getElementById("blessing-text");
+    const promiseText = document.getElementById("promise-text");
+
+    if (blessingBtn && blessingText) {
+      blessingBtn.addEventListener("click", () => {
+        const random = blessings[Math.floor(Math.random() * blessings.length)];
+        blessingText.innerHTML = random;
+        spawnHeartBurst();
+      });
+    }
+
+    if (promiseBtn && promiseText) {
+      promiseBtn.addEventListener("click", () => {
+        const random = promises[Math.floor(Math.random() * promises.length)];
+        promiseText.innerHTML = random;
+        spawnHeartBurst();
+      });
+    }
+
+    // GLOBAL LOVE METER + LANGUAGE ROTATION
+    const lmLevelEl = document.getElementById("lm-level");
+    const lmMessageEl = document.getElementById("lm-message");
+    const lmTranslationEl = document.getElementById("lm-translation");
+
+    let lmValue = 0;
+    let lmRunning = true;
+
+    function startLoveMeter() {
+      const timer = setInterval(() => {
+        if (!lmRunning) {
+          clearInterval(timer);
+          return;
+        }
+        if (lmValue < 999999999) {
+          const step = Math.floor(Math.random() * 500000) + 100000;
+          lmValue += step;
+          lmLevelEl.textContent = "Love meter level: " + lmValue.toLocaleString("en-IN");
+        } else {
+          lmLevelEl.textContent = "Love meter level: ∞";
+          lmMessageEl.innerHTML =
+            "Saumy's love for you can't be measured. Even the machines and all AIs failed to calculate it. <br/>" +
+            "You two have officially crossed the human level of loving, and you are getting the <span class='highlight'>“Radha Krishn”</span> title. 💗<br/>" +
+            "Humesha khush rho, mere dono.";
+          lmRunning = false;
+        }
+      }, 120);
+    }
+
+    const loveTranslations = [
+      { label: "Hindi", text: "Main tumse pyaar karta hoon" },
+      { label: "Bengali", text: "Ami tomay bhalobashi" },
+      { label: "Punjabi", text: "Main tenu pyaar karda haan" },
+      { label: "Gujarati", text: "Hun tane prem karu chhu" },
+      { label: "Marathi", text: "Mi tujhyavar prem karto" },
+      { label: "Tamil", text: "Naan unnai kadhalikkiren" },
+      { label: "Telugu", text: "Nenu ninnu premisthunnanu" },
+      { label: "Kannada", text: "Naanu ninnannu preetisuttidini" },
+      { label: "Malayalam", text: "Njan ninne snehikkunnu" },
+      { label: "Odia", text: "Mu tumaku bhala pae" },
+      { label: "Urdu", text: "Main tumse mohabbat karta hoon" },
+      { label: "Kashmiri", text: "Bi chus tohi me pyom" },
+      { label: "Assamese", text: "Moi tomak bhal pao" },
+      { label: "Sindhi", text: "Maan tawhan khe pyaar karyan tho" }
+    ];
+
+    let ltIndex = 0;
+    function startLoveTranslations() {
+      setInterval(() => {
+        const cur = loveTranslations[ltIndex];
+        lmTranslationEl.textContent = `"I love you" in ${cur.label}: ${cur.text}`;
+        ltIndex = (ltIndex + 1) % loveTranslations.length;
+      }, 1000);
+    }
+
+    startLoveMeter();
+    startLoveTranslations();
+  </script>
+</body>
+</html>
